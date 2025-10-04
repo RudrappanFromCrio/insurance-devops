@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Claims</h2>
+
+<p><a href="{{ url_for('new_claim') }}">➕ File New Claim</a></p>
+
+{% if claims %}
+<table>
+  <thead>
+    <tr><th>Claim ID</th><th>Policy #</th><th>Type</th><th>Status</th><th>Created</th></tr>
+  </thead>
+  <tbody>
+  {% for c in claims %}
+    <tr>
+      <td>{{ c.id }}</td>
+      <td>{{ c.policy_number }}</td>
+      <td>{{ c.claim_type }}</td>
+      <td>{{ c.status }}</td>
+      <td>{{ c.created_at }}</td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% else %}
+  <p>No claims filed yet.</p>
+{% endif %}
+{% endblock %}

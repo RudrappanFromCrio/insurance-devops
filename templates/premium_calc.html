@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Premium Calculator</h2>
+
+<form method="post" action="{{ url_for('premium') }}">
+  <label>Policy Type:
+    <select name="policy_type">
+      <option value="Bike" {% if policy_type=='Bike' %}selected{% endif %}>Bike</option>
+      <option value="Car" {% if policy_type=='Car' %}selected{% endif %}>Car</option>
+      <option value="Health" {% if policy_type=='Health' %}selected{% endif %}>Health</option>
+    </select>
+  </label><br/><br/>
+
+  <label>Sum Insured: 
+    <input name="sum_insured" type="number" step="0.01" value="{{ sum_insured or '' }}" required>
+  </label><br/><br/>
+
+  <label>Age: 
+    <input name="age" type="number" value="{{ age or 30 }}">
+  </label><br/><br/>
+
+  <label>Vehicle Age: 
+    <input name="vehicle_age" type="number" value="{{ vehicle_age or 0 }}">
+  </label><br/><br/>
+
+  <button type="submit">Calculate</button>
+</form>
+
+{% if premium is not none %}
+  <h3>Estimated premium: {{ "%.2f"|format(premium) }}</h3>
+{% endif %}
+{% endblock %}

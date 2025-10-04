@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Claim Status</h2>
+
+<form method="get" action="{{ url_for('claim_status') }}">
+  <label>Claim ID: <input name="claim_id" required></label>
+  <button type="submit">Check</button>
+</form>
+
+{% if status %}
+  <p>Claim <strong>{{ claim_id }}</strong> status: <strong>{{ status }}</strong></p>
+{% endif %}
+{% endblock %}
